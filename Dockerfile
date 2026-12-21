@@ -1,4 +1,4 @@
-FROM ruby:2.7.7
+FROM docker.io/library/ruby:2.7.7
 
 WORKDIR /app
 ADD . /app
@@ -14,6 +14,7 @@ RUN . "$NVM_DIR/nvm.sh" && nvm install ${NODE_VERSION}
 RUN . "$NVM_DIR/nvm.sh" && nvm use v${NODE_VERSION}
 RUN . "$NVM_DIR/nvm.sh" && nvm alias default v${NODE_VERSION}
 ENV PATH="/root/.nvm/versions/node/v${NODE_VERSION}/bin/:${PATH}"
+RUN RAILS_ENV=production SECRET_KEY_BASE=dummy rails assets:precompile
 EXPOSE 3000
 CMD bundle exec puma
 
