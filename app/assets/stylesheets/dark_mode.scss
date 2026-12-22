@@ -1,0 +1,114 @@
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #121212;
+    color: #e6e6e6;
+  }
+
+  a {
+    color: #8ab4f8;
+
+    &:visited {
+      color: #c58af9;
+    }
+
+    &:hover {
+      color: #121212;
+      background-color: #8ab4f8;
+    }
+  }
+
+  .navbar-default {
+    background-color: #1e1e1e;
+    border-color: #333;
+
+    .navbar-brand,
+    .navbar-nav > li > a {
+      color: #e6e6e6;
+    }
+
+    .navbar-brand:hover,
+    .navbar-nav > li > a:hover,
+    .navbar-nav > li > a:focus {
+      color: #ffffff;
+      background-color: transparent;
+    }
+
+    .navbar-toggle {
+      border-color: #555;
+
+      .icon-bar {
+        background-color: #e6e6e6;
+      }
+
+      &:hover,
+      &:focus {
+        background-color: #333;
+      }
+    }
+
+    .navbar-collapse,
+    .navbar-form {
+      border-color: #333;
+    }
+  }
+
+  .well,
+  .thumbnail {
+    background-color: #1e1e1e;
+    border-color: #333;
+    color: #e6e6e6;
+  }
+
+  .form-control {
+    background-color: #2a2a2a;
+    color: #e6e6e6;
+    border-color: #555;
+  }
+
+  .form-control::placeholder {
+    color: #aaaaaa;
+  }
+
+  .btn-default {
+    background-color: #2a2a2a;
+    color: #e6e6e6;
+    border-color: #555;
+  }
+
+  .btn-default:hover,
+  .btn-default:focus {
+    background-color: #3a3a3a;
+    color: #ffffff;
+    border-color: #777;
+  }
+
+  .btn-secondary {
+    background-color: #2a2a2a;
+    color: #e6e6e6;
+    border-color: #555;
+  }
+
+  pre {
+    background-color: #2a2a2a;
+    color: #e6e6e6;
+  }
+
+  #notice {
+    color: #7dff9a;
+  }
+
+  .myflash {
+    background: #1f4a3a;
+    color: #e6e6e6;
+  }
+
+  #error_explanation {
+    background-color: #3a1e1e;
+    border-color: #c66;
+    color: #f2dede;
+  }
+}
