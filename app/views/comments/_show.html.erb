@@ -2,7 +2,7 @@
 <div id=<%=comment.id%> class="thumbnail">
 <%= link_to "[##{comment.id}]", new_comment_path(post_id: post.id, content: "@#{comment.id}\n"), alt: "Reply" %>
 <strong><%= comment.user&.name || "Anon" %>: </strong>
-<% if comment.image.exists? %>
+<% if comment.image_file_name.present? %>
     <%= link_to (image_tag comment.image.url(:medium), class:"img-responsive center-block"), comment.image.url(:original) %>
 <% end %>
 <%= comment.content %>

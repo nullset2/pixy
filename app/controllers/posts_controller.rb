@@ -4,14 +4,19 @@ class PostsController < ApplicationController
   # GET /posts
   # GET /posts.json
   def index
-    @q = Post.ransack(params[:q])
-    @posts = @q.result(distinct: true).order("updated_at DESC").paginate(page: params[:page], per_page: 5)
+    @posts = @q.result(distinct: true)
+               .includes(:user, comments: :user)
+               .order(updated_at: :desc)
+               .paginate(page: params[:page], per_page: 5)
   end
 
   # GET /posts/catalog
   # GET /posts/catalog.json
   def catalog
-    @posts = @q.result(distinct: true).order("updated_at DESC")
+    @posts = @q.result(distinct: true)
+               .includes(:user)
+               .order(updated_at: :desc)
+               .paginate(page: params[:page], per_page: 30)
   end
 
   # GET /posts/1
@@ -74,7 +79,11 @@ class PostsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_post
-      @post = Post.find(params[:id])
+      @post = if action_name == "show"
+        Post.includes(:user, comments: :user).find(params[:id])
+      else
+        Post.find(params[:id])
+      end
     end
 
     # Never trust parameters from the scary internet, only allow the white list through.

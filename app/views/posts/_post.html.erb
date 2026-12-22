@@ -9,17 +9,18 @@
 	</h4>
     <h4>Comments:</h4>
     <div class = "row">
-	<% if post.comments.present? %>
+	<% ordered_comments = post.comments.sort_by(&:created_at) %>
+	<% if ordered_comments.any? %>
 		<% if defined? comments %>
-	    <% post.comments.last(comments).each do |comment| %>
+	    <% ordered_comments.last(comments).each do |comment| %>
 		<%= render partial: "comments/show", locals: { post: post, comment: comment } %>
 		<% end %>
-		<% if post.comments.length > 5 %>
+		<% if ordered_comments.size > comments %>
         <div class = "container"><%= link_to "See all comments...", post %></div>
 		<% end %>
 		<br>
 		<% else %>
-		<% post.comments.each do |comment| %>
+		<% ordered_comments.each do |comment| %>
 		<%= render partial: "comments/show", locals: { post: post, comment: comment } %>
 		<% end %>
 		<% end %>

@@ -1,5 +1,5 @@
 <div class = "container">
-<% if Post.any? %>
+<% if Post.exists? %>
     <%= render @posts, comments: 5 %>
 <% else %>
     <div class = "well row">
