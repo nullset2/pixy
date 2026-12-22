@@ -1,8 +1,5 @@
-@import "bootstrap-sprockets";
-@import "bootstrap";
-@import "font-awesome";
-@import "scaffolds";
-@import "comments";
-@import "posts";
-@import "dark_mode";
+@use "scaffolds";
+@use "comments";
+@use "posts";
+@use "dark_mode";
 

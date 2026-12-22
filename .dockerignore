@@ -1,0 +1,13 @@
+.git
+.gitignore
+log/*
+tmp/*
+test
+docs
+deploy.yaml
+postgres.yaml
+minio-ingress.yaml
+README.md
+Dockerfile
+.dockerignore
+*.md

@@ -42,8 +42,9 @@ Rails.application.configure do
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.
   # config.force_ssl = true
 
-  # Set log level to reduce production I/O overhead.
+  # Log one line per request. Disable partial/view render logs.
   config.log_level = :info
+  config.action_view.logger = nil
 
   # Prepend all log lines with the following tags.
   config.log_tags = [ :request_id ]

@@ -8,7 +8,8 @@
 <% end %>
 </div>
 
-<%= link_to 'Post Image', new_post_path %>
-<br>
-<%= will_paginate @posts %>
+<%= button_to "Post Image", new_post_path, class: "btn btn-secondary center-block", method: :get %>
+<div class="text-center">
+  <%= will_paginate @posts, renderer: WillPaginate::ActionView::BootstrapLinkRenderer %>
+</div>
 
