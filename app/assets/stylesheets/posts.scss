@@ -10,3 +10,14 @@
     font-size: 15px;
     background: #bdfedf;
 }
+
+.thumbnail > img.catalog-thumb {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.catalog-caption {
+  height: 40px;
+  overflow: hidden;
+}

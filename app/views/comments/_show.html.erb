@@ -1,13 +1,13 @@
-<div class="container">
-<div id=<%=comment.id%> class="thumbnail">
-<%= link_to "[##{comment.id}]", new_comment_path(post_id: post.id, content: "@#{comment.id}\n"), alt: "Reply" %>
+<div class="comment-box">
+<div id="comment_<%= comment.id %>" class="thumbnail">
+<%= link_to "[##{comment.id}]", "#commentModal", data: { toggle: "modal", remote: new_comment_path(post_id: post.id, content: "@#{comment.id}\n") }, alt: "Reply" %>
 <strong><%= comment.user&.name || "Anon" %>: </strong>
 <% if comment.image_file_name.present? %>
     <%= link_to (image_tag comment.image.url(:medium), class:"img-responsive center-block"), comment.image.url(:original) %>
 <% end %>
 <%= comment.content %>
 <% if current_user_owns_this(comment) %>
-    <%= link_to edit_comment_path(comment) do %><br><br><i class = "fa fa-pencil"></i> Edit <% end %>
+    <%= link_to "#commentModal", data: { toggle: "modal", remote: edit_comment_path(comment) } do %><br><br><i class = "fa fa-pencil"></i> Edit <% end %>
     <%= link_to comment_path(comment), method: :delete, data: { confirm: "Confirm Delete?" } do %><i class = "fa fa-trash"></i> Delete Comment <% end %>
 <% end %>
 </div>

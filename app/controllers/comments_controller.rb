@@ -15,11 +15,14 @@ class CommentsController < ApplicationController
 
   # GET /comments/new
   def new
-    @comment = Comment.new
+    @comment = Comment.new(post_id: params[:post_id], content: params[:content])
+    render :new_modal, layout: false if request.xhr?
   end
 
   # GET /comments/1/edit
   def edit
+    @post = @comment.post
+    render :edit_modal, layout: false if request.xhr?
   end
 
   # POST /comments
@@ -30,11 +33,14 @@ class CommentsController < ApplicationController
     respond_to do |format|
       if @comment.save
         @comment.post.touch
-        format.html { redirect_to posts_path, notice: 'Comment was successfully created.' }
+        format.html { redirect_back fallback_location: post_path(@comment.post), notice: 'Comment was successfully created.' }
         format.json { render :show, status: :created, location: @comment }
+        format.js
       else
+        @post = Post.find_by(id: @comment.post_id)
         format.html { render :new }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
+        format.js { render :create_failure }
       end
     end
   end
@@ -44,11 +50,14 @@ class CommentsController < ApplicationController
   def update
     respond_to do |format|
       if @comment.update(comment_params)
-        format.html { redirect_to posts_path, notice: 'Comment was successfully updated.' }
+        format.html { redirect_back fallback_location: post_path(@comment.post), notice: 'Comment was successfully updated.' }
         format.json { render :show, status: :ok, location: @comment }
+        format.js
       else
+        @post = @comment.post
         format.html { render :edit }
         format.json { render json: @comment.errors, status: :unprocessable_entity }
+        format.js { render :update_failure }
       end
     end
   end
@@ -58,7 +67,7 @@ class CommentsController < ApplicationController
   def destroy
     @comment.destroy
     respond_to do |format|
-      format.html { redirect_to posts_path, notice: 'Comment was successfully deleted.' }
+      format.html { redirect_back fallback_location: post_path(@comment.post), notice: 'Comment was successfully deleted.' }
       format.json { head :no_content }
     end
   end

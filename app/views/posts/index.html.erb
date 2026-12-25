@@ -8,7 +8,7 @@
 <% end %>
 </div>
 
-<%= button_to "Post Image", new_post_path, class: "btn btn-secondary center-block", method: :get %>
+<%= button_tag "Post Image", type: "button", class: "btn btn-secondary center-block", data: { toggle: "modal", target: "#postModal", remote: new_post_path } %>
 <div class="text-center">
   <%= will_paginate @posts, renderer: WillPaginate::ActionView::BootstrapLinkRenderer %>
 </div>

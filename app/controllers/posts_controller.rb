@@ -27,6 +27,8 @@ class PostsController < ApplicationController
   # GET /posts/new
   def new
     @post = Post.new
+    @post.comments.build
+    render :new_modal, layout: false if request.xhr?
   end
 
   # GET /posts/1/edit
@@ -37,14 +39,18 @@ class PostsController < ApplicationController
   # POST /posts.json
   def create
     @post = current_or_guest_user.posts.new(post_params)
+    @post.comments.each { |comment| comment.user = current_or_guest_user }
 
     respond_to do |format|
       if @post.save
         format.html { redirect_to posts_path, notice: 'Post was successfully created.' }
         format.json { render :show, status: :created, location: @post }
+        format.js
       else
+        @post.comments.build if @post.comments.empty?
         format.html { render :new }
         format.json { render json: @post.errors, status: :unprocessable_entity }
+        format.js { render :create_failure }
       end
     end
   end
@@ -88,6 +94,6 @@ class PostsController < ApplicationController
 
     # Never trust parameters from the scary internet, only allow the white list through.
     def post_params
-      params.require(:post).permit(:user_id, :image, :title)
+      params.require(:post).permit(:user_id, :image, :title, comments_attributes: [:content])
     end
 end

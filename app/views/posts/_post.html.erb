@@ -1,7 +1,7 @@
 <div class = "well row">
     <h2><%= link_to post.title, post %></h2>
 	<%= link_to (image_tag post.image.url(:medium), class:"img-responsive center-block"), post.image.url(:original) %>
-    <h4><%= image_tag post&.user&.avatar&.url(:thumbnail) %> <%= post&.user&.name || "Anon" %>
+    <h4><%= avatar_image(post&.user) %> <%= post&.user&.name || "Anon" %>
     <% if current_user_owns_this(post) %>
 	    <%= link_to edit_post_path(post) do %><i class = "fa fa-pencil"></i> Edit <% end %>
 	    <%= link_to post_path(post), method: :delete, data: { confirm: "Confirm delete?" } do %><i class = "fa fa-trash"></i> Delete Post <% end %>
@@ -16,7 +16,7 @@
 		<%= render partial: "comments/show", locals: { post: post, comment: comment } %>
 		<% end %>
 		<% if ordered_comments.size > comments %>
-        <div class = "container"><%= link_to "See all comments...", post %></div>
+        <div class = "comment-box"><%= link_to "See all comments...", post %></div>
 		<% end %>
 		<br>
 		<% else %>
@@ -25,8 +25,8 @@
 		<% end %>
 		<% end %>
 	<% else %>
-	    <div class = "container"> <ul><li>No comments yet.</li></ul> </div>
+	    <div class = "comment-box"> <ul><li>No comments yet.</li></ul> </div>
 	<% end %>
     </div>
-	<%= link_to new_comment_path(post_id: post.id) do %><i class = "fa fa-commenting"></i> Post comment... <% end %>
+	<%= link_to "#commentModal", data: { toggle: "modal", remote: new_comment_path(post_id: post.id) } do %><i class = "fa fa-commenting"></i> Post comment... <% end %>
 </div>

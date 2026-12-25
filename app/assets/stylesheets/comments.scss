@@ -1,3 +1,20 @@
 // Place all the styles related to the Comments controller here.
 // They will automatically be included in application.css.
 // You can use Sass (SCSS) here: http://sass-lang.com/
+
+.comment-box {
+  margin: 0 20px 10px 20px;
+}
+
+// Referenced comment highlight (matches production .myflash tone)
+.thumbnail.comment-referenced {
+  background-color: #bdfedf;
+}
+
+@media (prefers-color-scheme: dark) {
+  .thumbnail.comment-referenced {
+    background-color: #1f4a3a;
+    border-color: #4a8a6a;
+    color: #e6e6e6;
+  }
+}

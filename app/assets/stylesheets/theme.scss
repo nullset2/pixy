@@ -1,0 +1,22 @@
+@use "scaffolds";
+@use "comments";
+@use "posts";
+@use "avatars";
+@use "dark_mode";
+
+h2 {
+  margin-top: 10px;
+}
+
+.login-page {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-panel {
+  width: 100%;
+  max-width: 360px;
+}
+

@@ -5,8 +5,8 @@
                 <div class="col-xs-6 col-sm-6 col-md-4 col-lg-2 text-center">
                     <%= link_to(post_path(post)) do %>
                         <div class="thumbnail">
-                            <%= image_tag post.image.url(:medium), class: "img-responsive" %>
-                            <div class="caption">
+                            <%= image_tag post.image.url(:medium), class: "img-responsive catalog-thumb" %>
+                            <div class="caption catalog-caption">
                                 <h5><%= post.title %></h5>
                             </div>
                         </div>
@@ -17,7 +17,7 @@
     <% end %>
 </div>
 
-<%= button_to "Post Image", new_post_path, class: "btn btn-secondary center-block", method: :get %>
+<%= button_tag "Post Image", type: "button", class: "btn btn-secondary center-block", data: { toggle: "modal", target: "#postModal", remote: new_post_path } %>
 <div class="text-center">
   <%= will_paginate @posts, renderer: WillPaginate::ActionView::BootstrapLinkRenderer %>
 </div>

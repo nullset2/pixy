@@ -117,11 +117,38 @@
     color: #f2dede;
   }
 
+  .modal-content {
+    background-color: #1e1e1e;
+    border: 1px solid #444;
+    color: #e6e6e6;
+  }
+
+  .modal-header,
+  .modal-footer {
+    border-color: #333;
+  }
+
+  .modal-title,
+  .close {
+    color: #e6e6e6;
+  }
+
+  .close:hover,
+  .close:focus {
+    color: #ffffff;
+  }
+
+  .alert-danger {
+    background-color: #3a1e1e;
+    border-color: #c66;
+    color: #f2dede;
+  }
+
   .pagination > li > a,
   .pagination > li > span {
     background-color: #1e1e1e;
     border-color: #444;
-    color: #e6e6e6;
+    color: #8ab4f8;
   }
 
   .pagination > li > a:hover,
@@ -130,14 +157,18 @@
   .pagination > li > span:focus {
     background-color: #333;
     border-color: #666;
-    color: #ffffff;
+    color: #cfe2ff;
   }
 
+  .pagination > .active > a,
   .pagination > .active > span,
-  .pagination > .active > span:hover {
-    background-color: #337ab7;
-    border-color: #337ab7;
-    color: #ffffff;
+  .pagination > .active > a:hover,
+  .pagination > .active > span:hover,
+  .pagination > .active > a:focus,
+  .pagination > .active > span:focus {
+    background-color: #8ab4f8;
+    border-color: #8ab4f8;
+    color: #121212;
   }
 
   .pagination > .disabled > span,

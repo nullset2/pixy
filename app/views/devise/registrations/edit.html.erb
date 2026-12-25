@@ -5,7 +5,7 @@
 
   <div class="field">
     <%= f.label :current_avatar %><br />
-    <%= image_tag resource.avatar&.url(:thumbnail) %>
+    <%= avatar_image(resource) %>
   </div>
 
   <div class="field">
